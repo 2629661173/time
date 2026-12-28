@@ -11,8 +11,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt pyinstaller
-      - run: pyinstaller --noconfirm --clean --windowed --name TimeFlow main.py
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+      - name: Build application
+        run: pyinstaller --noconfirm --clean --windowed --name TimeFlow main.py
       - uses: actions/upload-artifact@v4
         with:
           name: TimeFlow-Windows-Portable
